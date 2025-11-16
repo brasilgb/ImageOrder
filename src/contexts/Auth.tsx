@@ -53,6 +53,7 @@ export default function AuthProvider({ children }: AuthProps) {
                 let udata = {
                     id: result.id,
                     nome: result.name,
+                    tenant_id: result.tenant_id
                 };
                 localStorage(udata);
                 setUser(udata);

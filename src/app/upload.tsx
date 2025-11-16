@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useState } from 'react'
 import * as ImagePicker from 'expo-image-picker';
 import { View, Text, Pressable, Image, StatusBar, Alert } from "react-native";
 import { Link, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
@@ -6,8 +6,10 @@ import { Ionicons } from "@expo/vector-icons";
 import apisos from '@/services/apisos';
 import Loading from '@/components/Loading';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
+import { AuthContext } from '@/contexts/Auth';
 
 const Upload = () => {
+	const { user } = useContext(AuthContext);
 	const { order, url } = useLocalSearchParams();
 	const height = StatusBar.currentHeight;
 	const [loading, setLoading] = useState<boolean>(false);
@@ -49,10 +51,13 @@ const Upload = () => {
 	};
 
 	const uploadImage = async (image: any) => {
+		console.log(user.tenant_id);
+		
 		setLoading(true);
 		await apisos.post('upload', {
 			order_id: order,
 			filename: image,
+			tenant_id: user.tenant_id
 		}).then((res) => {
 			getShowImages();
 		}).catch((err) => {

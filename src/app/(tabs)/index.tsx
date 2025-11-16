@@ -9,7 +9,7 @@ type Props = {}
 
 const Home = (props: Props) => {
   const { user, loading, setLoading } = useContext(AuthContext);
-  const [dataOrder, setDataOrder] = useState<any>([])
+  const [dataOrder, setDataOrder] = useState<any>([]);
 
   useEffect(() => {
     const getDataOrder = async () => {

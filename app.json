@@ -19,7 +19,6 @@
     "android": {
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
-        "usesCleartextTraffic": true,
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
@@ -34,14 +33,18 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-build-properties", {
-        "android": {
-          "usesCleartextTraffic": true
-        },
-        "ios": {
-          "useFrameworks": "static"
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true // Correct placement for application-level setting
+          },
+          "ios": {
+            "useFrameworks": "static"
+          }
         }
-      }]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
